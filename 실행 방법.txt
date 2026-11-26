@@ -1,0 +1,84 @@
+웹소설 스튜디오 실행 방법
+========================
+
+1. Windows에서 ZIP 준비
+----------------------
+비공개 GitHub 저장소에서 Code → Download ZIP을 선택해 원하는 폴더에 저장합니다.
+예: C:\Projects\WebnovelStudio
+
+ZIP의 압축을 풀고, 실제로 Launch-Studio.cmd와 studio 폴더가 나란히 있는 폴더를 엽니다.
+예전에 받은 ZIP처럼 ai-studio-v051이 한 단계 더 안쪽에 있다면,
+studio 폴더가 들어 있는 ai-studio-v051 폴더에 Launch-Studio.cmd를 복사합니다.
+
+  프로젝트 폴더
+  ├─ Launch-Studio.cmd
+  ├─ 실행 방법.txt
+  └─ studio
+     └─ dashboard.py
+
+런처의 STUDIO_DIR 기본값은 런처가 놓인 폴더입니다. 코드 폴더가 따로 있다면
+메모장으로 런처를 열어 set "STUDIO_DIR=C:\Projects\WebnovelStudio"처럼 수정합니다.
+경로는 studio 폴더 자체가 아닌 그 부모 폴더를 가리켜야 합니다.
+바탕화면에서는 이 .cmd 파일의 바로가기를 만들어 사용하세요.
+
+2. WSL Ubuntu 설치
+-----------------
+Windows PowerShell을 관리자 권한으로 열고 실행합니다.
+
+  wsl --install -d Ubuntu
+  wsl -l -v
+
+재부팅 안내가 나오면 재부팅한 뒤 시작 메뉴에서 Ubuntu를 열고 Linux 사용자와
+비밀번호를 만듭니다. 이미 설치되어 있다면 목록만 확인하면 됩니다.
+배포판 이름이 Ubuntu-24.04처럼 다르면 런처의 DISTRO에 목록과 같은 이름을 적습니다.
+
+아래부터는 Ubuntu 터미널에서 실행합니다.
+
+  sudo apt update
+  sudo apt install -y python3 curl ca-certificates
+  python3 --version
+
+공식 안내 https://learn.microsoft.com/windows/wsl/install
+
+3. Ubuntu에서 AI CLI 준비
+------------------------
+사용할 AI만 설치해도 됩니다. 두 AI를 사용하려면 각각 설치하고 로그인합니다.
+
+Codex CLI:
+  curl -fsSL https://chatgpt.com/codex/install.sh | sh
+  export PATH="$HOME/.local/bin:$PATH"
+  codex --version
+  codex login
+
+Claude Code CLI:
+  curl -fsSL https://claude.ai/install.sh | bash
+  export PATH="$HOME/.local/bin:$PATH"
+  claude --version
+  claude
+
+Claude를 처음 열면 화면 안내에 따라 로그인합니다. 설치와 로그인은 스튜디오가
+실행되는 Ubuntu 사용자 계정에서 진행합니다. 명령을 찾지 못하면 새 Ubuntu
+터미널을 열고 다시 확인합니다.
+
+공식 안내 https://developers.openai.com/codex/cli
+공식 안내 https://code.claude.com/docs/en/setup
+
+4. 실행과 확인
+-------------
+Windows 파일 탐색기에서 Launch-Studio.cmd를 더블 클릭합니다. 서버가 시작되면
+브라우저에서 http://127.0.0.1:8765/ 를 엽니다. 종료할 때는 런처 창에서 Ctrl+C를
+누릅니다. 이미 스튜디오가 열려 포트가 사용 중이면 기존 서버를 먼저 종료합니다.
+
+설정에서 스튜디오의 하루 호출 한도를 정하고, AI 회의실에서 연결 상태를 확인합니다.
+실제 제작은 화면에서 작업을 승인할 때 시작됩니다.
+
+Windows PowerShell의 프로젝트 폴더에서:
+  .\Launch-Studio.cmd --check     설치된 Python에서 모듈을 불러오는지만 검사
+  .\Launch-Studio.cmd --offline   실제 AI 호출을 비활성화한 채 실행
+
+5. 업데이트와 GitHub 등록
+------------------------
+작품과 원고는 Ubuntu의 ~/.local/share/ai-studio/studio.sqlite3에 보관됩니다.
+기존 PC에서 업데이트할 때는 서버를 종료하고 DB를 백업한 뒤 소스 파일을 교체합니다.
+GitHub에는 Launch-Studio.cmd와 이 설명서를 studio 폴더와 같은 위치에 올리고,
+작품 DB와 로그인 정보는 개인 PC에 따로 보관합니다.
